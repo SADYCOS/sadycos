@@ -14,6 +14,7 @@ pacing_rate = 1;
 
 % Send Simulation Data
 enable_send_sim_data = false;
+send_sim_data_sample_time_parameter__s = [1/30, 0];
 
 % Stop Criterion
 enable_stop_criterion = false;
@@ -48,6 +49,7 @@ parameter_creator = ParameterCreator(InitialPlantStates, ...
                                     enable_pacing = enable_pacing, ...
                                     pacing_rate = pacing_rate, ...
                                     enable_send_sim_data = enable_send_sim_data, ...
+                                    send_sim_data_sample_time_parameter__s = send_sim_data_sample_time_parameter__s, ...
                                     enable_stop_criterion = enable_stop_criterion);
 
 
@@ -144,7 +146,7 @@ Parameters = parameter_creator.getParameters();
 %% Add Non-Model Parameters
 
 mass__kg = 2;
-inertia_B_B__kg_m2 = 1*diag([1,1,1]);
+inertia_B_B__kg_m2 = 1*diag([1,2,3]);
 
 Parameters.Plant.mass__kg = mass__kg;
 Parameters.Plant.inertia_B_B__kg_m2 = inertia_B_B__kg_m2;
