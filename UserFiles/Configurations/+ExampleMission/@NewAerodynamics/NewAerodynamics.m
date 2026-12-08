@@ -15,6 +15,12 @@ classdef NewAerodynamics < ExampleMission.DefaultConfiguration
                                      PlantStates, ...
                                      ParametersPlant)
 
+        end 
+        
+        methods (Access = public)
+
+                [t, alpha, beta] = plotAerodynamicAngles(obj, index)
+
         end
                 
 end
