@@ -45,7 +45,7 @@ attitude_quaternion_BY = smu.unitQuat.rot.fromAxisAngle([0;1;0], pitch_angle__ra
 attitude_quaternion_BT = smu.unitQuat.att.composition(attitude_quaternion_BY, attitude_quaternion_YT);
 InitialPlantStates.RigidBody.attitude_quaternion_BI = ...
     smu.unitQuat.att.composition(attitude_quaternion_BT, attitude_quaternion_TI);
-% = [0.519054; -0.523604; -0.475625; 0.479794] for the orbit above (yaw 0.5 deg, pitch 5 deg)
+
 orbit_rate_I__rad_per_s = cross(InitialPlantStates.RigidBody.position_BI_I__m, ... % calculate the angular velocity from the initial position and velocity
                                 InitialPlantStates.RigidBody.velocity_BI_I__m_per_s) ...
                           / norm(InitialPlantStates.RigidBody.position_BI_I__m)^2;
