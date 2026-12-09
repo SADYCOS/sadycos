@@ -35,7 +35,7 @@ inertia_B_B__kg_m2 = ParametersPlant.inertia_B_B__kg_m2;
 %% Forces and Torques
 
 % Gravity
-gravitational_force_I__N = PointMassGravity.execute(mass__kg, ...
+gravitational_force_I__N = ForceFromAcceleration.execute(mass__kg, ...
                         gravitational_acceleration_I__m_per_s2);
 
 % Aerodynamics
