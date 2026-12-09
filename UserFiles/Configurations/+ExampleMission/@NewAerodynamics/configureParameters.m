@@ -35,7 +35,7 @@ InitialPlantStates.RigidBody.velocity_BI_I__m_per_s = [0;sqrt(gravitational_para
 % Step 2: Yaw about z_T by yaw_angle__rad, then pitch about the new y axis
 %         by pitch_angle__rad (Euler 3-2-1). Positive pitch = nose up.
 %         Resulting flow angles: alpha = pitch_angle, beta = -yaw_angle.
-yaw_angle__rad   = deg2rad(0.5);
+yaw_angle__rad   = deg2rad(0);
 pitch_angle__rad = deg2rad(5);
 attitude_quaternion_TI = smu.frames.rotationInertialToTangential( ...
                             InitialPlantStates.RigidBody.position_BI_I__m, ...
@@ -46,7 +46,12 @@ attitude_quaternion_BT = smu.unitQuat.att.composition(attitude_quaternion_BY, at
 InitialPlantStates.RigidBody.attitude_quaternion_BI = ...
     smu.unitQuat.att.composition(attitude_quaternion_BT, attitude_quaternion_TI);
 % = [0.519054; -0.523604; -0.475625; 0.479794] for the orbit above (yaw 0.5 deg, pitch 5 deg)
-InitialPlantStates.RigidBody.angular_velocity_BI_B__rad_per_s = [0;0;0];
+orbit_rate_I__rad_per_s = cross(InitialPlantStates.RigidBody.position_BI_I__m, ... % calculate the angular velocity from the initial position and velocity
+                                InitialPlantStates.RigidBody.velocity_BI_I__m_per_s) ...
+                          / norm(InitialPlantStates.RigidBody.position_BI_I__m)^2;
+InitialPlantStates.RigidBody.angular_velocity_BI_B__rad_per_s = ...
+    smu.unitQuat.att.transformVector(InitialPlantStates.RigidBody.attitude_quaternion_BI, ...
+                                     orbit_rate_I__rad_per_s); % transform the angular velocity from the inertial frame to the body frame
 InitialPlantStates.ReactionWheels.angular_velocities__rad_per_s = zeros(3,1); % 100 * ones(3,1);
 
 % Sample Times
